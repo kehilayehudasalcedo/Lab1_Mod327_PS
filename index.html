@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Aplicacion web para crear, organizar y estudiar mazos de tarjetas de memoria."
+    />
+    <title>Flashcards</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#main-content" aria-label="Ir al contenido principal">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 3.75h10A2.25 2.25 0 0 1 19.25 6v12A2.25 2.25 0 0 1 17 20.25H7A2.25 2.25 0 0 1 4.75 18V6A2.25 2.25 0 0 1 7 3.75Z" />
+          <path d="M8.25 8h7.5M8.25 12h7.5M8.25 16h4.5" />
+        </svg>
+        <span>Flashcards</span>
+      </a>
+
+      <form class="search" role="search" id="search-form">
+        <label class="sr-only" for="search-input">Buscar mazos y tarjetas</label>
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.25" />
+          <path d="m15.5 15.5 4 4" />
+        </svg>
+        <input
+          id="search-input"
+          name="search"
+          type="search"
+          placeholder="Buscar..."
+          autocomplete="off"
+        />
+      </form>
+
+      <button class="icon-button" type="button" aria-label="Abrir menu" id="menu-button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar" id="sidebar" aria-label="Mazos">
+        <div class="sidebar-heading">
+          <h2>Mazos</h2>
+          <button class="button button-primary button-small" type="button" id="add-deck-button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Nuevo mazo
+          </button>
+        </div>
+
+        <nav aria-label="Lista de mazos">
+          <ul class="deck-list" id="deck-list"></ul>
+        </nav>
+
+        <div class="sidebar-footer" id="sidebar-footer">
+          <span>Datos guardados localmente</span>
+        </div>
+      </aside>
+
+      <main class="main-content" id="main-content" tabindex="-1">
+        <section class="deck-header" aria-labelledby="deck-title">
+          <div>
+            <p class="eyebrow">Mazo seleccionado</p>
+            <h1 id="deck-title">Mis flashcards</h1>
+            <p class="deck-description" id="deck-description">
+              Selecciona un mazo para comenzar a estudiar.
+            </p>
+          </div>
+
+          <div class="deck-actions" aria-label="Acciones del mazo">
+            <button class="button button-secondary" type="button" id="edit-deck-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13.5 6.5 17.5 10.5M4 20l4.25-.75L19 8.5a2.12 2.12 0 0 0-3-3L5.25 16.25 4 20Z" />
+              </svg>
+              Editar
+            </button>
+            <button class="icon-button danger-button" type="button" id="delete-deck-button" aria-label="Eliminar mazo">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16M9 7V4h6v3M8 7l.75 13h6.5L16 7M10 11v5M14 11v5" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="Tarjetas y estudio">
+          <section class="study-panel" aria-labelledby="study-heading">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Modo estudio</p>
+                <h2 id="study-heading">Tarjeta 1 de 1</h2>
+              </div>
+              <button class="button button-secondary" type="button" id="shuffle-button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7h3c4 0 5 10 9 10h4M17 14l3 3-3 3M4 17h3c1.5 0 2.4-1.4 3.25-3M17 4l3 3-3 3M14 7h6" />
+                </svg>
+                Mezclar
+              </button>
+            </div>
+
+            <div class="card-stage" id="card-stage">
+              <article class="flashcard" id="flashcard" aria-live="polite">
+                <div class="flashcard-face flashcard-front">
+                  <p class="card-label">Anverso</p>
+                  <p class="card-content" id="card-front">Agrega una tarjeta para empezar</p>
+                </div>
+                <div class="flashcard-face flashcard-back" aria-hidden="true">
+                  <p class="card-label">Reverso</p>
+                  <p class="card-content" id="card-back">La respuesta aparecera aqui</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="study-controls" aria-label="Controles de estudio">
+              <button class="button button-secondary" type="button" id="previous-card-button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+                Anterior
+              </button>
+              <button class="button button-primary" type="button" id="flip-card-button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 11a8 8 0 0 0-14.9-4M4 4v5h5M4 13a8 8 0 0 0 14.9 4M20 20v-5h-5" />
+                </svg>
+                Voltear
+              </button>
+              <button class="button button-secondary" type="button" id="next-card-button">
+                Siguiente
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </section>
+
+          <section class="cards-panel" aria-labelledby="cards-heading">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Contenido</p>
+                <h2 id="cards-heading">Tarjetas</h2>
+              </div>
+              <button class="button button-primary button-small" type="button" id="add-card-button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                Nueva tarjeta
+              </button>
+            </div>
+
+            <div class="card-list" id="card-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <footer class="app-footer">
+      <p>Flashcards</p>
+      <p>Guardado automaticamente en este dispositivo</p>
+    </footer>
+
+    <dialog class="modal" id="deck-modal" aria-labelledby="deck-modal-title">
+      <form method="dialog" class="modal-content" id="deck-form">
+        <div class="modal-header">
+          <h2 id="deck-modal-title">Nuevo mazo</h2>
+          <button class="icon-button" type="button" data-close-modal aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="form-field">
+          <label for="deck-name">Nombre</label>
+          <input id="deck-name" name="name" type="text" maxlength="80" required />
+        </div>
+        <div class="form-field">
+          <label for="deck-description-input">Descripcion</label>
+          <textarea id="deck-description-input" name="description" rows="3" maxlength="240"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="button button-secondary" type="button" data-close-modal>Cancelar</button>
+          <button class="button button-primary" type="submit">Guardar mazo</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="card-modal" aria-labelledby="card-modal-title">
+      <form method="dialog" class="modal-content" id="card-form">
+        <div class="modal-header">
+          <h2 id="card-modal-title">Nueva tarjeta</h2>
+          <button class="icon-button" type="button" data-close-modal aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="form-field">
+          <label for="card-front-input">Anverso</label>
+          <textarea id="card-front-input" name="front" rows="4" maxlength="500" required></textarea>
+        </div>
+        <div class="form-field">
+          <label for="card-back-input">Reverso</label>
+          <textarea id="card-back-input" name="back" rows="4" maxlength="500" required></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="button button-secondary" type="button" data-close-modal>Cancelar</button>
+          <button class="button button-primary" type="submit">Guardar tarjeta</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal modal-small" id="confirm-modal" aria-labelledby="confirm-modal-title">
+      <form method="dialog" class="modal-content" id="confirm-form">
+        <div class="modal-header">
+          <h2 id="confirm-modal-title">Confirmar eliminacion</h2>
+        </div>
+        <p id="confirm-message">Esta accion no se puede deshacer.</p>
+        <div class="modal-actions">
+          <button class="button button-secondary" type="button" data-close-modal>Cancelar</button>
+          <button class="button button-danger" type="submit">Eliminar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
